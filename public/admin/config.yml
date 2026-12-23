@@ -5,8 +5,9 @@
 
 backend:
   name: github
-  repo: YOUR-GITHUB-USERNAME/YOUR-REPO-NAME   # <- change this
+  repo: MaulikCodework/newDayOffice
   branch: main
+  base_url: https://newdayofficedecap-login.maulikp-techark.workers.dev
   # If you host the login proxy yourself (Cloudflare Worker etc.), add:
   # base_url: https://your-oauth-proxy.example.com
 
