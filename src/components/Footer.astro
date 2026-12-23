@@ -1,0 +1,37 @@
+---
+interface Props {
+  site: {
+    siteName: string;
+    navigation: { label: string; url: string }[];
+    copyrightText: string;
+    creditText: string;
+    creditLinkLabel: string;
+    creditLinkUrl: string;
+  };
+}
+const { site } = Astro.props;
+const year = new Date().getFullYear();
+---
+<footer class="site-footer on-dark">
+  <div class="container container-wide">
+    <div class="ftr-brand">
+      <a class="ftr-logo" href="/">
+        <img src="/assets/images/logo-footer.svg" width="187" height="80" alt={`${site.siteName} – home`} loading="lazy" />
+      </a>
+      <nav aria-label="Footer">
+        <ul>
+          {site.navigation.map((item) => (
+            <li><a href={item.url}>{item.label}</a></li>
+          ))}
+        </ul>
+      </nav>
+    </div>
+
+    <hr class="ftr-line" />
+
+    <div class="ftr-legal">
+      <div><p>© {year} {site.copyrightText}</p></div>
+      <div><p>{site.creditText} <a href={site.creditLinkUrl}>{site.creditLinkLabel}</a></p></div>
+    </div>
+  </div>
+</footer>

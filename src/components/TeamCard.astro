@@ -1,0 +1,61 @@
+---
+import { cropVars } from "../lib/site";
+
+interface Props {
+  member: {
+    name: string;
+    role: string;
+    photo?: string;
+    crop?: { w: string; h: string; l: string; t: string };
+    cropHover?: { w: string; h: string; l: string; t: string };
+    bio: string;
+    profileUrl: string;
+    linkedin: string;
+  };
+}
+const { member: m } = Astro.props;
+const baseCrop = cropVars("c-", m.crop);
+const hoverCrop = cropVars("ch-", m.cropHover);
+---
+<article class="team-card">
+  <div class="team-photo">
+    {m.photo
+      ? <img class="team-img" src={m.photo} alt="" width="513" height="556" loading="lazy" decoding="async" style={baseCrop} />
+      : <img class="team-mark" src="/assets/images/nd-mark.svg" alt="" width="156" height="126" loading="lazy" />}
+  </div>
+
+  <div class="team-cap">
+    <div class="team-id">
+      <h3 class="text-md"><a class="team-link stretched-link" href={m.profileUrl}>{m.name}</a></h3>
+      <div class="team-role"><p>{m.role}</p></div>
+    </div>
+    <a class="team-in" href={m.linkedin} rel="noopener" aria-label={`${m.name} on LinkedIn`}>
+      <span class="icon-in" aria-hidden="true"></span>
+    </a>
+  </div>
+
+  <!-- Hover / keyboard-focus state from the design -->
+  <div class="team-more">
+    <div class="team-more-photo" aria-hidden="true">
+      {m.photo
+        ? <img class="team-more-img" src={m.photo} alt="" loading="lazy" decoding="async" style={hoverCrop} />
+        : <img class="team-mark" src="/assets/images/nd-mark.svg" alt="" width="156" height="126" loading="lazy" />}
+    </div>
+    <div class="team-more-body">
+      <div class="team-more-head">
+        <div class="team-more-id" aria-hidden="true">
+          <div class="text-md team-more-name">{m.name}</div>
+          <div class="team-role"><p>{m.role}</p></div>
+        </div>
+        <a class="team-in team-in-more" href={m.linkedin} rel="noopener" tabindex="-1" aria-hidden="true">
+          <span class="icon-in" aria-hidden="true"></span>
+        </a>
+      </div>
+      <div class="team-bio"><p>{m.bio}</p></div>
+      <span class="btn btn-pill btn-navy" aria-hidden="true">
+        <span>Learn More</span>
+        <span class="icon-arrow"></span>
+      </span>
+    </div>
+  </div>
+</article>

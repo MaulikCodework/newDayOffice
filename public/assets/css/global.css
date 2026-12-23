@@ -1,0 +1,651 @@
+/* ==========================================================================
+   global.css  -  shared styles used on every page
+   Order: 1 Fonts and tokens, 2 Base, 3 Typography, 4 Layout helpers,
+          5 Buttons and icons, 6 Header and menu, 7 Footer, 8 Utilities,
+          9 Responsive (min-width blocks ascending, then max-width blocks
+          largest to smallest so each smaller screen overrides correctly)
+   ========================================================================== */
+
+/* ---------- 1. Fonts and tokens ---------- */
+@font-face {
+  font-family: "Montserrat";
+  src: url("../fonts/montserrat-variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --navy: #002a3a;
+  --orange: #f27021;
+  --white: #ffffff;
+  --mist: #e3e7ea;
+  --stone: #707372;
+
+  --font-main: "Montserrat", Arial, Helvetica, sans-serif;
+
+  /* Typography scale (desktop values, reduced in the responsive blocks) */
+  --fs-xxl: 70px;
+  --fs-xl: 55px;
+  --fs-lg: 45px;
+  --fs-md: 36px;
+  --fs-sm: 28px;
+  --fs-xs: 23px;
+
+  /* Vertical space between page sections */
+  --sec-gap: 120px;
+
+  --focus: var(--navy);
+}
+
+/* ---------- 2. Base ---------- */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-main);
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.66;
+  color: var(--navy);
+  background: var(--white);
+  overflow-x: hidden;
+}
+
+img,
+svg {
+  max-width: 100%;
+  height: auto;
+}
+
+p {
+  margin-bottom: 1rem;
+}
+
+p:last-child {
+  margin-bottom: 0;
+}
+
+a {
+  color: var(--navy);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  color: var(--navy);
+  text-decoration-color: var(--orange);
+  text-decoration-thickness: 2px;
+}
+
+.on-dark a {
+  color: var(--white);
+}
+
+.on-dark a:hover {
+  color: var(--orange);
+}
+
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.on-dark {
+  --focus: var(--white);
+}
+
+main:focus {
+  outline: none;
+}
+
+/* ---------- 3. Typography ---------- */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  margin-top: 0;
+  margin-bottom: 0;
+  font-family: var(--font-main);
+  font-weight: 700;
+  color: inherit;
+}
+
+h1,
+.text-xxl {
+  font-size: var(--fs-xxl);
+  line-height: 1.14;
+}
+
+h2,
+.text-xl {
+  font-size: var(--fs-xl);
+  line-height: normal;
+}
+
+h3,
+.text-lg {
+  font-size: var(--fs-lg);
+  line-height: normal;
+}
+
+h4,
+.text-md {
+  font-size: var(--fs-md);
+  line-height: 1.27;
+}
+
+h5,
+.text-sm {
+  font-size: var(--fs-sm);
+  line-height: 1.27;
+}
+
+h6,
+.text-xs {
+  font-size: var(--fs-xs);
+  line-height: 1.27;
+}
+
+/* ---------- 4. Layout helpers ---------- */
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  position: relative;
+}
+
+.wrapper main {
+  flex: 1 0 auto;
+}
+
+.skip-link {
+  position: absolute;
+  top: 0;
+  left: 16px;
+  z-index: 1100;
+  padding: 12px 20px;
+  background: var(--white);
+  color: var(--navy);
+  font-weight: 600;
+  border-radius: 0 0 8px 8px;
+  transform: translateY(-120%);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+.sec-line {
+  margin: 0;
+  border: 0;
+  border-top: 1px dashed var(--stone);
+  opacity: 0.3;
+}
+
+/* ---------- 5. Buttons and icons ---------- */
+.btn-pill {
+  --bs-btn-padding-x: 26px;
+  --bs-btn-padding-y: 10px;
+  --bs-btn-font-family: var(--font-main);
+  --bs-btn-font-size: 18px;
+  --bs-btn-font-weight: 500;
+  --bs-btn-line-height: 30px;
+  --bs-btn-border-width: 0px;
+  --bs-btn-border-radius: 140px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  text-decoration: none;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.btn-pill:hover {
+  text-decoration: none;
+}
+
+.btn-pill:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+  box-shadow: none;
+}
+
+/* Orange pill (hero call to action) */
+.btn-orange {
+  --bs-btn-padding-y: 14px;
+  --bs-btn-color: var(--white);
+  --bs-btn-bg: var(--orange);
+  --bs-btn-hover-color: var(--white);
+  --bs-btn-hover-bg: var(--navy);
+  --bs-btn-active-color: var(--white);
+  --bs-btn-active-bg: var(--navy);
+}
+
+/* Navy pill (Learn More buttons) */
+.btn-navy {
+  --bs-btn-color: var(--white);
+  --bs-btn-bg: var(--navy);
+  --bs-btn-hover-color: var(--navy);
+  --bs-btn-hover-bg: var(--orange);
+  --bs-btn-active-color: var(--navy);
+  --bs-btn-active-bg: var(--orange);
+}
+
+/* Two labels share one space so the button never changes width on hover */
+.swap-wrap {
+  display: inline-grid;
+}
+
+.swap-a,
+.swap-b {
+  grid-area: 1 / 1;
+  text-align: center;
+  transition: opacity 0.2s ease;
+}
+
+.swap-b {
+  opacity: 0;
+}
+
+.btn-swap:hover .swap-a,
+.btn-swap:focus-visible .swap-a {
+  opacity: 0;
+}
+
+.btn-swap:hover .swap-b,
+.btn-swap:focus-visible .swap-b {
+  opacity: 1;
+}
+
+/* Icons are SVG masks so they take the text colour */
+.icon-arrow,
+.icon-up,
+.icon-close,
+.icon-in {
+  display: inline-block;
+  flex: none;
+  background-color: currentColor;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  mask-position: center;
+  -webkit-mask-size: contain;
+  mask-size: contain;
+}
+
+.icon-arrow {
+  width: 20px;
+  height: 20px;
+  -webkit-mask-image: url("../icons/arrow-right.svg");
+  mask-image: url("../icons/arrow-right.svg");
+}
+
+.btn-navy .icon-arrow {
+  background-color: var(--orange);
+}
+
+.btn-navy:hover .icon-arrow,
+.btn-navy:focus-visible .icon-arrow {
+  background-color: var(--navy);
+}
+
+.icon-up {
+  width: 24px;
+  height: 24px;
+  -webkit-mask-image: url("../icons/arrow-up.svg");
+  mask-image: url("../icons/arrow-up.svg");
+}
+
+.icon-close {
+  width: 24px;
+  height: 24px;
+  background-color: var(--orange);
+  -webkit-mask-image: url("../icons/close.svg");
+  mask-image: url("../icons/close.svg");
+}
+
+.icon-in {
+  width: 34px;
+  height: 34px;
+  -webkit-mask-image: url("../icons/linkedin.svg");
+  mask-image: url("../icons/linkedin.svg");
+}
+
+.dot {
+  display: inline-block;
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--orange);
+}
+
+/* Back to top */
+.to-top {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--navy);
+  color: var(--white);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.25s ease, visibility 0.25s ease, background-color 0.25s ease, color 0.25s ease;
+}
+
+.to-top.is-visible {
+  opacity: 1;
+  visibility: visible;
+}
+
+.to-top:hover {
+  background: var(--orange);
+  color: var(--navy);
+}
+
+.to-top:focus-visible {
+  outline-color: var(--orange);
+}
+
+/* ---------- 6. Header and menu ---------- */
+.site-header {
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: 100;
+}
+
+.hdr-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 30px 50px 0;
+}
+
+.hdr-logo {
+  display: block;
+  line-height: 0;
+}
+
+.hdr-logo img {
+  display: block;
+}
+
+.hdr-menu {
+  position: relative;
+}
+
+.menu-btn,
+.nav-pill,
+.close-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 20px;
+  border: 0;
+  border-radius: 40px;
+  background: var(--white);
+  color: var(--navy);
+  font-family: var(--font-main);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 30px;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.menu-btn {
+  font-size: 18px;
+}
+
+.menu-btn .dot {
+  width: 11px;
+  height: 11px;
+}
+
+.menu-btn[aria-expanded="true"] {
+  display: none;
+}
+
+.nav-pill[aria-current="page"] {
+  padding-block: 10px;
+}
+
+.on-dark .nav-pill,
+.on-dark .nav-pill:hover {
+  color: var(--navy);
+}
+
+.nav-pill:hover,
+.close-btn:hover,
+.menu-btn:hover {
+  background: var(--orange);
+  color: var(--navy);
+  text-decoration: none;
+}
+
+.nav-pill:hover .dot,
+.menu-btn:hover .dot {
+  background: var(--navy);
+}
+
+.close-btn:hover .icon-close {
+  background-color: var(--navy);
+}
+
+/* Small screens: the menu opens as a stack under the logo bar */
+.site-nav {
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 110;
+}
+
+.site-nav ul {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* ---------- 7. Footer ---------- */
+.site-footer {
+  padding-top: var(--sec-gap);
+  padding-bottom: 40px;
+  background: var(--navy);
+  color: var(--white);
+}
+
+.ftr-brand {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px 60px;
+}
+
+.ftr-logo {
+  display: block;
+  flex: none;
+  line-height: 0;
+}
+
+.site-footer nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 10px 60px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-footer nav a {
+  font-size: 20px;
+  line-height: 30px;
+  text-decoration: none;
+}
+
+.site-footer nav a:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--orange);
+}
+
+.ftr-line {
+  margin: 40px 0;
+  border: 0;
+  border-top: 1px solid var(--white);
+  opacity: 0.3;
+}
+
+.ftr-legal {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px 30px;
+}
+
+.ftr-legal p {
+  margin: 0;
+}
+
+/* ---------- 8. Utilities ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .btn-pill,
+  .swap-a,
+  .swap-b,
+  .to-top,
+  .menu-btn,
+  .nav-pill,
+  .close-btn {
+    transition: none;
+  }
+}
+
+/* ---------- 9. Responsive ---------- */
+
+/* Extra extra large: 1400px and up */
+@media (min-width: 1400px) {
+  /* Custom container: grows toward 1600px on very wide screens,
+     Bootstrap's default width is kept on smaller laptops */
+  .container.container-wide {
+    --bs-gutter-x: 0;
+    max-width: clamp(1320px, calc(100vw - 320px), 1600px);
+  }
+
+  .container.container-hero {
+    --bs-gutter-x: 0;
+  }
+
+  /* Menu opens as one row of pills */
+  .site-nav {
+    position: static;
+  }
+
+  .site-nav ul {
+    flex-direction: row;
+    align-items: center;
+  }
+}
+
+/* Below 1500px */
+@media (max-width: 1499.98px) {
+  :root {
+    --fs-xxl: 62px;
+    --fs-xl: 48px;
+    --fs-lg: 40px;
+    --fs-md: 32px;
+    --fs-sm: 26px;
+    --fs-xs: 21px;
+    --sec-gap: 80px;
+  }
+}
+
+/* Below 1200px */
+@media (max-width: 1199.98px) {
+  :root {
+    --fs-xxl: 54px;
+    --fs-xl: 42px;
+    --fs-lg: 36px;
+    --fs-md: 28px;
+    --fs-sm: 24px;
+    --fs-xs: 20px;
+    --sec-gap: 70px;
+  }
+
+  .site-footer nav ul {
+    gap: 10px 36px;
+  }
+}
+
+/* Below 992px */
+@media (max-width: 991.98px) {
+  :root {
+    --sec-gap: 60px;
+  }
+
+  .ftr-brand {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .site-footer nav ul {
+    justify-content: flex-start;
+  }
+}
+
+/* Below 768px */
+@media (max-width: 767.98px) {
+  :root {
+    --fs-xxl: 40px;
+    --fs-xl: 34px;
+    --fs-lg: 30px;
+    --fs-md: 24px;
+    --fs-sm: 22px;
+    --fs-xs: 18px;
+  }
+
+  .hdr-logo img {
+    width: 140px;
+  }
+
+  .site-footer nav a {
+    font-size: 18px;
+  }
+}
+
+/* Below 576px */
+@media (max-width: 575.98px) {
+  :root {
+    --sec-gap: 50px;
+  }
+
+  .hdr-bar {
+    padding: 20px 20px 0;
+  }
+
+  .to-top {
+    right: 16px;
+    bottom: 16px;
+  }
+}

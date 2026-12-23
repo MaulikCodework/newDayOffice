@@ -1,0 +1,57 @@
+---
+interface Props {
+  siteName: string;
+  navigation: { label: string; url: string }[];
+  currentPath: string;
+}
+const { siteName, navigation, currentPath } = Astro.props;
+const clean = (p: string) => (p.length > 1 ? p.replace(/\/$/, "") : p);
+const isCurrent = (url: string) => clean(url) === clean(currentPath);
+---
+<header class="site-header on-dark">
+  <div class="hdr-bar">
+    <a class="hdr-logo" href="/">
+      <img src="/assets/images/logo.svg" width="187" height="80" alt={`${siteName} – home`} />
+    </a>
+
+    <div class="hdr-menu">
+      <button
+        class="menu-btn"
+        type="button"
+        data-bs-toggle="collapse"
+        data-bs-target="#site-menu"
+        aria-expanded="false"
+        aria-controls="site-menu"
+      >
+        <span>Menu</span>
+        <span class="dot" aria-hidden="true"></span>
+      </button>
+
+      <nav id="site-menu" class="site-nav collapse" aria-label="Main menu">
+        <ul>
+          {navigation.map((item) => (
+            <li>
+              <a class="nav-pill" href={item.url} aria-current={isCurrent(item.url) ? "page" : undefined}>
+                <span>{item.label}</span>
+                <span class="dot" aria-hidden="true"></span>
+              </a>
+            </li>
+          ))}
+          <li>
+            <button
+              class="close-btn"
+              type="button"
+              data-bs-toggle="collapse"
+              data-bs-target="#site-menu"
+              aria-expanded="false"
+              aria-controls="site-menu"
+            >
+              <span>Close</span>
+              <span class="icon-close" aria-hidden="true"></span>
+            </button>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+</header>

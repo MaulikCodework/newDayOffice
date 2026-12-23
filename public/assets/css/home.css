@@ -1,0 +1,6 @@
+/* home.css - Home page. Intentionally minimal until the design is provided. */
+
+.home-sec {
+  min-height: 532px;
+  background: var(--navy);
+}

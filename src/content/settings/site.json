@@ -1,0 +1,16 @@
+{
+  "siteName": "New Day",
+  "navigation": [
+    { "label": "About Us", "url": "/" },
+    { "label": "What We Do", "url": "/what-we-do" },
+    { "label": "Insights", "url": "/insights" },
+    { "label": "Industries We Serve", "url": "/industries-we-serve" },
+    { "label": "Careers", "url": "/careers" },
+    { "label": "Resources", "url": "/resources" },
+    { "label": "Contact Us", "url": "/contact-us" }
+  ],
+  "copyrightText": "new day. All Rights Reserved.",
+  "creditText": "Website Design by",
+  "creditLinkLabel": "TechArk",
+  "creditLinkUrl": "#"
+}

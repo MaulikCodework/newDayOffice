@@ -1,0 +1,10 @@
+---
+// Home page: intentionally empty for now. The design will be added later.
+import Layout from "../layouts/Layout.astro";
+import { getEntry } from "astro:content";
+
+const page = await getEntry("pages", "home");
+---
+<Layout title={page?.data.seoTitle ?? "Home"} description={page?.data.seoDescription} pageCss="home">
+  <section class="home-sec on-dark" aria-label="Home page placeholder"></section>
+</Layout>

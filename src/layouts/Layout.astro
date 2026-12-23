@@ -1,0 +1,57 @@
+---
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import { getSite } from "../lib/site";
+
+interface Props {
+  title: string;
+  description?: string;
+  /** Name of the page stylesheet in public/assets/css (without .css) */
+  pageCss: string;
+  /** Optional page script in public/assets/js (without .js) */
+  pageJs?: string;
+}
+
+const { title, description, pageCss, pageJs } = Astro.props;
+const site = await getSite();
+const fullTitle = `${title} | ${site.siteName}`;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    {description && <meta name="description" content={description} />}
+    <meta property="og:title" content={fullTitle} />
+    {description && <meta property="og:description" content={description} />}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href="/assets/fonts/montserrat-variable.woff2" as="font" type="font/woff2" crossorigin />
+
+    <!-- 1. Bootstrap and third-party CSS -->
+    <link rel="stylesheet" href="/assets/css/bootstrap.min.css" />
+    <!-- 2. Shared styles -->
+    <link rel="stylesheet" href="/assets/css/global.css" />
+    <!-- 3. This page only -->
+    <link rel="stylesheet" href={`/assets/css/${pageCss}.css`} />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
+    <div class="wrapper">
+      <Header siteName={site.siteName} navigation={site.navigation} currentPath={Astro.url.pathname} />
+      <main id="main-content" tabindex="-1">
+        <slot />
+      </main>
+      <Footer site={site} />
+    </div>
+
+    <button class="to-top" id="back-to-top" type="button" aria-label="Back to top">
+      <span class="icon-up" aria-hidden="true"></span>
+    </button>
+
+    <script is:inline src="/assets/js/bootstrap.bundle.min.js"></script>
+    <script is:inline src="/assets/js/global.js"></script>
+    {pageJs && <script is:inline src={`/assets/js/${pageJs}.js`}></script>}
+  </body>
+</html>

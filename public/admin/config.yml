@@ -1,0 +1,189 @@
+# ---------------------------------------------------------------
+# Decap CMS configuration
+# The field names below must match src/content.config.ts exactly.
+# ---------------------------------------------------------------
+
+backend:
+  name: github
+  repo: YOUR-GITHUB-USERNAME/YOUR-REPO-NAME   # <- change this
+  branch: main
+  # If you host the login proxy yourself (Cloudflare Worker etc.), add:
+  # base_url: https://your-oauth-proxy.example.com
+
+# Lets you test the editor on your own computer (run: npm run cms)
+local_backend: true
+
+media_folder: "public/assets/images"
+public_folder: "/assets/images"
+
+collections:
+  # ---------------- Pages ----------------
+  - name: "pages"
+    label: "Pages"
+    files:
+      - label: "About Us"
+        name: "about-us"
+        file: "src/content/pages/about-us.md"
+        fields:
+          - { label: "Browser tab title", name: "seoTitle", widget: "string" }
+          - { label: "Search engine description", name: "seoDescription", widget: "text", required: false }
+
+          - label: "Top section (dark blue)"
+            name: "hero"
+            widget: "object"
+            collapsed: true
+            fields:
+              - { label: "Main heading", name: "heading", widget: "string" }
+              - { label: "Button text", name: "ctaLabel", widget: "string" }
+              - { label: "Button text when hovered", name: "ctaHoverLabel", widget: "string" }
+              - { label: "Button link", name: "ctaUrl", widget: "string" }
+              - { label: "Sub heading", name: "subheading", widget: "string" }
+              - { label: "Sentence start", name: "leadText", widget: "string" }
+              - { label: "Sentence ending (shown in orange)", name: "leadHighlight", widget: "string" }
+              - { label: "Paragraph", name: "body", widget: "text" }
+
+          - label: "Our story section"
+            name: "story"
+            widget: "object"
+            collapsed: true
+            fields:
+              - { label: "Heading", name: "heading", widget: "string" }
+              - { label: "Text", name: "text", widget: "text" }
+              - { label: "Button text", name: "buttonLabel", widget: "string" }
+              - { label: "Button text when hovered", name: "buttonHoverLabel", widget: "string" }
+              - { label: "Button link", name: "buttonUrl", widget: "string" }
+              - { label: "Line at the right (This is Who We Are)", name: "tagline", widget: "string" }
+              - { label: "Video link (YouTube embed address)", name: "videoUrl", widget: "string", required: false, hint: "Looks like https://www.youtube.com/embed/VIDEO_ID. Leave empty to hide the play button." }
+              - { label: "Video title (for screen readers)", name: "videoTitle", widget: "string", required: false }
+              - { label: "Video cover image", name: "videoPoster", widget: "image", required: false }
+              - { label: "Team photo", name: "groupPhoto", widget: "image" }
+              - { label: "Team photo description", name: "groupPhotoAlt", widget: "string", hint: "Describe the photo for people who cannot see it." }
+
+          - label: "Leadership team section"
+            name: "team"
+            widget: "object"
+            collapsed: true
+            fields:
+              - { label: "Heading", name: "heading", widget: "string" }
+
+          - label: "Partners and certifications"
+            name: "partners"
+            widget: "object"
+            collapsed: true
+            fields:
+              - { label: "Heading", name: "heading", widget: "string" }
+              - { label: "Sub heading", name: "subheading", widget: "string" }
+              - label: "Logo rows"
+                name: "rows"
+                widget: "list"
+                summary: "Row of logos"
+                fields:
+                  - { label: "Space between logos (px)", name: "gap", widget: "number", value_type: "int", default: 60 }
+                  - label: "Logos"
+                    name: "logos"
+                    widget: "list"
+                    summary: "{{fields.alt}}"
+                    fields:
+                      - { label: "Logo", name: "image", widget: "image" }
+                      - { label: "Name (alt text)", name: "alt", widget: "string" }
+                      - { label: "Width (px, height is always 72)", name: "width", widget: "number", value_type: "int" }
+                      - label: "Crop (advanced, from design)"
+                        name: "crop"
+                        widget: "object"
+                        required: false
+                        collapsed: true
+                        fields:
+                          - { label: "Width", name: "w", widget: "string", hint: "Example: 100%" }
+                          - { label: "Height", name: "h", widget: "string" }
+                          - { label: "Left", name: "l", widget: "string" }
+                          - { label: "Top", name: "t", widget: "string" }
+
+          - label: "Local causes"
+            name: "causes"
+            widget: "object"
+            collapsed: true
+            fields:
+              - { label: "Heading", name: "heading", widget: "string" }
+              - { label: "Sub heading", name: "subheading", widget: "string" }
+              - label: "Logo rows"
+                name: "rows"
+                widget: "list"
+                summary: "Row of logos"
+                fields:
+                  - { label: "Space between logos (px)", name: "gap", widget: "number", value_type: "int", default: 60 }
+                  - label: "Logos"
+                    name: "logos"
+                    widget: "list"
+                    summary: "{{fields.alt}}"
+                    fields:
+                      - { label: "Logo", name: "image", widget: "image" }
+                      - { label: "Name (alt text)", name: "alt", widget: "string" }
+                      - { label: "Width (px, height is always 72)", name: "width", widget: "number", value_type: "int" }
+
+      - label: "Home (empty for now)"
+        name: "home"
+        file: "src/content/pages/home.md"
+        fields:
+          - { label: "Browser tab title", name: "seoTitle", widget: "string" }
+          - { label: "Search engine description", name: "seoDescription", widget: "text", required: false }
+
+  # ---------------- Leadership team ----------------
+  - name: "team"
+    label: "Leadership Team"
+    label_singular: "Team Member"
+    folder: "src/content/team"
+    create: true
+    extension: "md"
+    slug: "{{slug}}"
+    summary: "{{name}} ({{role}})"
+    sortable_fields: ["order", "name"]
+    fields:
+      - { label: "Name", name: "name", widget: "string" }
+      - { label: "Job title", name: "role", widget: "string" }
+      - { label: "Photo", name: "photo", widget: "image", required: false, hint: "Leave empty to show the New Day logo on a grey tile." }
+      - { label: "Short bio (shown on hover)", name: "bio", widget: "text", hint: "About 3 to 6 lines. End with ... if it is cut short." }
+      - { label: "Profile page link", name: "profileUrl", widget: "string", default: "#" }
+      - { label: "LinkedIn link", name: "linkedin", widget: "string", default: "#" }
+      - { label: "Order (1 shows first)", name: "order", widget: "number", value_type: "int", default: 100, min: 1 }
+      - label: "Photo crop (advanced, from design)"
+        name: "crop"
+        widget: "object"
+        required: false
+        collapsed: true
+        fields:
+          - { label: "Width", name: "w", widget: "string", hint: "Example: 118%" }
+          - { label: "Height", name: "h", widget: "string" }
+          - { label: "Left", name: "l", widget: "string" }
+          - { label: "Top", name: "t", widget: "string" }
+      - label: "Photo crop on hover (advanced)"
+        name: "cropHover"
+        widget: "object"
+        required: false
+        collapsed: true
+        fields:
+          - { label: "Width", name: "w", widget: "string" }
+          - { label: "Height", name: "h", widget: "string" }
+          - { label: "Left", name: "l", widget: "string" }
+          - { label: "Top", name: "t", widget: "string" }
+
+  # ---------------- Site settings ----------------
+  - name: "settings"
+    label: "Site Settings"
+    files:
+      - label: "Menu and footer"
+        name: "site"
+        file: "src/content/settings/site.json"
+        format: "json"
+        fields:
+          - { label: "Site name", name: "siteName", widget: "string" }
+          - label: "Menu links (also used in the footer)"
+            name: "navigation"
+            widget: "list"
+            summary: "{{fields.label}}"
+            fields:
+              - { label: "Text", name: "label", widget: "string" }
+              - { label: "Link", name: "url", widget: "string" }
+          - { label: "Copyright text (the year is added automatically)", name: "copyrightText", widget: "string" }
+          - { label: "Credit text", name: "creditText", widget: "string" }
+          - { label: "Credit link text", name: "creditLinkLabel", widget: "string" }
+          - { label: "Credit link address", name: "creditLinkUrl", widget: "string" }

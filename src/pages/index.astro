@@ -1,0 +1,144 @@
+---
+// About Us page. It is the site index for now (the Home page lives at /home).
+import Layout from "../layouts/Layout.astro";
+import TeamCard from "../components/TeamCard.astro";
+import LogoRows from "../components/LogoRows.astro";
+import { getCollection, getEntry } from "astro:content";
+
+const page = await getEntry("pages", "about-us");
+if (!page) throw new Error("Missing file: src/content/pages/about-us.md");
+const { seoTitle, seoDescription, hero, story, team, partners, causes } = page.data;
+
+const members = (await getCollection("team")).sort((a, b) => a.data.order - b.data.order);
+---
+<Layout title={seoTitle} description={seoDescription} pageCss="about-us" pageJs="about-us">
+  {hero && (
+    <section class="hero-sec on-dark" aria-labelledby="hero-title">
+      <div class="container container-hero">
+        <div class="row gx-4 gy-4 align-items-start">
+          <div class="col-lg-5">
+            <h1 id="hero-title" class="text-xxl">{hero.heading}</h1>
+            <a class="btn btn-pill btn-orange btn-swap" href={hero.ctaUrl}>
+              <span class="swap-wrap">
+                <span class="swap-a">{hero.ctaLabel}</span>
+                <span class="swap-b" aria-hidden="true">{hero.ctaHoverLabel}</span>
+              </span>
+              <span class="icon-arrow" aria-hidden="true"></span>
+            </a>
+          </div>
+          <div class="col-lg-7 hero-desc">
+            <h2 class="text-sm">{hero.subheading}</h2>
+            <p>{hero.leadText} <strong>{hero.leadHighlight}</strong></p>
+            <p>{hero.body}</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  )}
+
+  {story && (
+    <section class="story-sec" aria-labelledby="story-title">
+      <div class="container container-wide">
+        <div class="row gy-4 align-items-end">
+          <div class="col-lg">
+            <h2 id="story-title" class="text-xl">{story.heading}</h2>
+            <div class="story-text"><p>{story.text}</p></div>
+            <a class="btn btn-pill btn-navy btn-swap" href={story.buttonUrl}>
+              <span class="swap-wrap">
+                <span class="swap-a">{story.buttonLabel}</span>
+                <span class="swap-b" aria-hidden="true">{story.buttonHoverLabel}</span>
+              </span>
+              <span class="icon-arrow" aria-hidden="true"></span>
+            </a>
+          </div>
+          <div class="col-lg-auto">
+            <h3 class="text-sm story-tag">{story.tagline}</h3>
+          </div>
+        </div>
+
+        <div class="story-media">
+          {story.videoUrl && (
+            <div class="story-video">
+              {story.videoPoster && <img src={story.videoPoster} alt="" width="1600" height="584" loading="lazy" />}
+              <button
+                class="play-btn"
+                type="button"
+                data-bs-toggle="modal"
+                data-bs-target="#story-modal"
+                aria-label={`Play video: ${story.videoTitle ?? story.heading}`}
+              >
+                <img src="/assets/icons/play.svg" width="72" height="72" alt="" />
+              </button>
+            </div>
+          )}
+          <img class="story-photo" src={story.groupPhoto} alt={story.groupPhotoAlt} width="1600" height="626" loading="lazy" decoding="async" />
+        </div>
+      </div>
+    </section>
+  )}
+
+  {story?.videoUrl && (
+    <div class="modal fade" id="story-modal" tabindex="-1" aria-labelledby="story-modal-title" aria-hidden="true">
+      <div class="modal-dialog modal-dialog-centered modal-xl">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h2 class="modal-title text-xs" id="story-modal-title">{story.videoTitle ?? story.heading}</h2>
+            <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close video"></button>
+          </div>
+          <div class="modal-body">
+            <div class="ratio ratio-16x9">
+              <iframe
+                data-src={story.videoUrl}
+                title={story.videoTitle ?? story.heading}
+                allow="autoplay; encrypted-media; picture-in-picture"
+                allowfullscreen
+              ></iframe>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  )}
+
+  <div class="container container-wide"><hr class="sec-line" /></div>
+
+  {team && (
+    <section class="team-sec" aria-labelledby="team-title">
+      <div class="container container-wide">
+        <h2 id="team-title" class="text-xl team-title">{team.heading}</h2>
+        <div class="row team-grid">
+          {members.map((m) => (
+            <div class="col-md-6 col-lg-4">
+              <TeamCard member={m.data} />
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <div class="container container-wide"><hr class="sec-line" /></div>
+
+  {partners && causes && (
+    <section class="pc-sec" aria-label="Partners and community">
+      <div class="container container-wide">
+        <div class="row g-0">
+          <div class="col-lg-6 pc-col pc-left">
+            <div class="pc-head">
+              <h2 class="text-xl">{partners.heading}</h2>
+              <h3 class="text-sm">{partners.subheading}</h3>
+            </div>
+            <LogoRows rows={partners.rows} />
+          </div>
+          <div class="col-lg-6 pc-col pc-right">
+            <div class="pc-head">
+              <h2 class="text-xl">{causes.heading}</h2>
+              <h3 class="text-sm">{causes.subheading}</h3>
+            </div>
+            <LogoRows rows={causes.rows} />
+          </div>
+        </div>
+      </div>
+    </section>
+  )}
+</Layout>

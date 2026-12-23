@@ -1,0 +1,35 @@
+---
+interface Logo {
+  image: string;
+  alt: string;
+  width: number;
+  crop?: { w: string; h: string; l: string; t: string };
+}
+interface Props {
+  rows: { gap: number; logos: Logo[] }[];
+}
+const { rows } = Astro.props;
+---
+<div class="logo-rows">
+  {rows.map((row) => (
+    <ul class="logo-row" style={`--gap:${row.gap}px`}>
+      {row.logos.map((logo) => (
+        <li class="logo-item" style={`--lw:${logo.width}px;--ar:${logo.width} / 72`}>
+          {logo.crop ? (
+            <span class="logo-crop">
+              <img
+                src={logo.image}
+                alt={logo.alt}
+                loading="lazy"
+                decoding="async"
+                style={`--c-w:${logo.crop.w};--c-h:${logo.crop.h};--c-l:${logo.crop.l};--c-t:${logo.crop.t}`}
+              />
+            </span>
+          ) : (
+            <img src={logo.image} alt={logo.alt} width={logo.width} height="72" loading="lazy" decoding="async" />
+          )}
+        </li>
+      ))}
+    </ul>
+  ))}
+</div>
