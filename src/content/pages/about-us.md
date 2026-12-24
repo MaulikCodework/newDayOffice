@@ -3,7 +3,7 @@ seoTitle: About Us new title
 seoDescription: Learn what New Day does, the story behind our name, and meet our
   leadership team.
 hero:
-  heading: What Does New Day Do?
+  heading: Techark
   ctaLabel: We're here to help you build your business
   ctaHoverLabel: Start a Conversation
   ctaUrl: /contact-us
